@@ -31,3 +31,4 @@ Thumbs.db
 # Generated vector stores and model caches
 faiss_index/
 chroma_db/
+notes.txt

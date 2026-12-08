@@ -1,96 +1,68 @@
-import os 
+
+import os
 from pathlib import Path
+
 from dotenv import load_dotenv
-from langchain_community.document_loaders import TextLoader #to avoid writing python code to read file
+from langchain_community.document_loaders import TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 
 load_dotenv()
 
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL","sentence-transformers/all-MiniLM-L6-v2")#the later is fallback statement
+EMBEDDING_MODEL = os.getenv(
+    "EMBEDDING_MODEL",
+    "sentence-transformers/all-MiniLM-L6-v2"
+)
+
 DATA_PATH = Path("data/policies")
+
 
 def create_vector_store():
     documents = []
 
-    #1. load policy documents
     for file_path in DATA_PATH.glob("*.txt"):
-        loader = TextLoader(
-            str(file_path), encoding="utf-8"
-        )
-        documents.extend(loader.load()) 
+        loader = TextLoader(str(file_path), encoding="utf-8")
+        documents.extend(loader.load())
 
-    #2. split documents into chunks
+    if not documents:
+        raise ValueError(f"No policy documents found in {DATA_PATH}")
+
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=500,
-        chunk_overlap=50,
-
+        chunk_overlap=50
     )
+
     chunks = splitter.split_documents(documents)
 
-    #3. create embeddings
     embeddings = HuggingFaceEmbeddings(
-        model_name = EMBEDDING_MODEL
+        model_name=EMBEDDING_MODEL
     )
 
-    #4. create FAISS vector store
-    vectore_store = FAISS.from_documents(chunks, embeddings)
-    return vectore_store
+    vector_store = FAISS.from_documents(chunks, embeddings)
+
+    return vector_store
+
 
 def retrieve_documents(vector_store, query, top_k=3):
+    return vector_store.similarity_search(query, k=top_k)
 
-    #5. retrieve relevant documents based on the query
-    docs = vector_store.similarity_search(query, k=top_k)
-    return docs 
-
-def get_context(vector_store, query, top_k=3):
-    results = retrieve_documents(vector_store, query, top_k)
-    context_parts = []
-    sources = []
-    for doc in results:
-        source = os.path.basename(doc.metadata.get("source", "Unknown"))
-        context_parts.append(
-            f"source: {source}\nContent: {doc.page_content}"
-        )
-        sources.append(source)
-    context = "\n\n".join(context_parts)
-    return context, sources
 
 def retrieve_with_scores(vector_store, query, top_k=3):
-    results = vector_store.similarity_search_with_score(
-        query,
-        k=top_k
-    )
+    return vector_store.similarity_search_with_score(query, k=top_k)
 
-    for doc, score in results:
-        print("Source:", doc.metadata.get("source", "Unknown"))
-        print("Distance:", score)
-        print("Content:", doc.page_content[:200])
-        print("-" * 50)
 
-    return results
+def get_relevant_context(vector_store, query, top_k=3):
+    results = retrieve_with_scores(vector_store, query, top_k)
 
-def get_relevant_context(vector_store, query, top_k=3, threshold=1.2):
-    results = vector_store.similarity_search_with_score(
-        query,
-        k=top_k
-    )
-
-    relevant_docs = [
-        (doc, score)
-        for doc, score in results
-        if float(score) <= threshold
-    ]
-
-    if not relevant_docs:
+    if not results:
         return "", [], []
 
     context_parts = []
     sources = []
     distances = []
 
-    for doc, score in relevant_docs:
+    for doc, score in results:
         source = os.path.basename(
             doc.metadata.get("source", "Unknown")
         )
@@ -107,9 +79,23 @@ def get_relevant_context(vector_store, query, top_k=3, threshold=1.2):
     return context, sources, distances
 
 
-# question ="What is the refund policy for online purchases?"
-# vector_store = create_vector_store()
-# results = retrieve_documents(vector_store, question)
-# for result in results:
-#     print("Source document:", result.metadata.get("source", "Unknown"))
-#     print("Content:", result.page_content)
+def get_context(vector_store, query, top_k=3):
+    results = retrieve_documents(vector_store, query, top_k)
+
+    context_parts = []
+    sources = []
+
+    for doc in results:
+        source = os.path.basename(
+            doc.metadata.get("source", "Unknown")
+        )
+
+        context_parts.append(
+            f"Source: {source}\nContent: {doc.page_content}"
+        )
+
+        sources.append(source)
+
+    context = "\n\n".join(context_parts)
+
+    return context, sources

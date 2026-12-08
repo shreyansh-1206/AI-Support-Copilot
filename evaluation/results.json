@@ -1,0 +1,92 @@
+[
+    {
+        "question": "How long does standard shipping take?",
+        "answer": "Standard shipping typically takes 3–7 business days after dispatch. Please note that delivery estimates are not guarantees, and delays may occur due to weather, carrier disruptions, or during peak periods.\n\n**Source Reference:**\n- Document: `shipping_policy.txt`\n- Section: 3. Delivery estimates",
+        "sources": [
+            "shipping_policy.txt",
+            "shipping_policy.txt",
+            "shipping_policy.txt"
+        ],
+        "distances": [
+            0.6342753171920776,
+            0.6826812624931335,
+            0.9090381860733032
+        ],
+        "faithfulness": 1.0
+    },
+    {
+        "question": "How long does order processing take?",
+        "answer": "Orders are typically processed within 1–2 business days after payment is confirmed. Please note that processing excludes weekends and public holidays, and orders placed after the daily cutoff may be processed on the next business day.\n\n**Source:** `shipping_policy.txt`, Section 2 (Order processing)",
+        "sources": [
+            "shipping_policy.txt",
+            "shipping_policy.txt",
+            "return_policy.txt"
+        ],
+        "distances": [
+            0.6590229272842407,
+            0.9698727130889893,
+            0.9753146171569824
+        ],
+        "faithfulness": 1.0
+    },
+    {
+        "question": "When will my tracking information become available?",
+        "answer": "Tracking details may take up to 24 hours to appear after your order ships. \n\nSource: `shipping_policy.txt` (Section 5. Shipment tracking)",
+        "sources": [
+            "shipping_policy.txt",
+            "shipping_policy.txt",
+            "shipping_policy.txt"
+        ],
+        "distances": [
+            0.829632043838501,
+            1.164188265800476,
+            1.3404650688171387
+        ],
+        "faithfulness": 1.0
+    },
+    {
+        "question": "Can I cancel my order after it has been dispatched?",
+        "answer": "According to the return policy, an order may be cancelled before dispatch. Once dispatched, the customer should use the return process after delivery. Additionally, a cancellation request is not complete until the application confirms it.\n\nSource: `return_policy.txt`, Policy 8 — Cancellations",
+        "sources": [
+            "return_policy.txt",
+            "shipping_policy.txt",
+            "refund_policy.txt"
+        ],
+        "distances": [
+            0.7471388578414917,
+            0.7981898784637451,
+            1.038322925567627
+        ],
+        "faithfulness": 1.0
+    },
+    {
+        "question": "What should I do if my delivered item is damaged?",
+        "answer": "If your delivered item is damaged, you should contact customer support promptly and within 7 calendar days after delivery. When you contact support, be sure to include your order number and clear photos of the item and its packaging/contents. After verification, support will review the report and explain the available resolution, which may include a replacement or a full refund, including standard shipping charges.\n\n**Sources:**\n- *refund_policy.txt* (Policy 2: Damaged, defective, or incorrect items)\n- *shipping_policy.txt* (Section 7: Damaged, incorrect, or incomplete orders)",
+        "sources": [
+            "refund_policy.txt",
+            "shipping_policy.txt",
+            "shipping_policy.txt"
+        ],
+        "distances": [
+            0.5685223340988159,
+            0.6949756145477295,
+            0.9333605170249939
+        ],
+        "faithfulness": 0.9
+    },
+    {
+        "question": "Do I need return authorization before shipping an item back?",
+        "answer": "Yes, you should wait for return authorization and instructions before shipping an item back. Unapproved returns may be delayed or refused. \n\nSource references:\n- `refund_policy.txt`, Policy 4: How to request a return",
+        "sources": [
+            "return_policy.txt",
+            "refund_policy.txt",
+            "refund_policy.txt"
+        ],
+        "distances": [
+            0.6697226762771606,
+            0.7216774225234985,
+            0.8570305109024048
+        ],
+        "faithfulness": 1.0
+    }
+]

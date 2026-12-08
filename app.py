@@ -1,7 +1,7 @@
 
 import os
 import streamlit as st
-from pathlib import Path
+# from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
 from langfuse import get_client
@@ -32,8 +32,9 @@ st.caption("Your AI-Powered customer support assistant")
 client = genai.Client(api_key=GEMINI_API)
 langfuse = get_client()
 
-prompt_path = Path("prompts/support_prompt.txt")
-prompt_template = prompt_path.read_text(encoding="utf-8")
+# prompt_path = Path("prompts/support_prompt.txt")
+# prompt_template = prompt_path.read_text(encoding="utf-8")
+# removed while prompt versioning
 
 
 @st.cache_resource
@@ -94,21 +95,49 @@ if st.button("Get Answer"):
                             answer = "I'm sorry, I don't have that information."
 
                         else:
-                            prompt = prompt_template.format(
+                            # OLD LOCAL PROMPT IMPLEMENTATION:
+                            # prompt = prompt_template.format(
+                            #     context=context,
+                            #     question=question
+                            # )
+
+                            # NEW: FETCH PROMPT FROM LANGFUSE
+                            managed_prompt = langfuse.get_prompt(
+                                "prompt1",
+                                label="production"
+                            )
+
+                            # NEW: COMPILE PROMPT VARIABLES
+                            compiled_prompt = managed_prompt.compile(
                                 context=context,
                                 question=question
                             )
 
+                            # OLD GENERATION IMPLEMENTATION:
+                            # with langfuse.start_as_current_observation(
+                            #     as_type="generation",
+                            #     name="gemini-answer-generation",
+                            #     model=GEMINI_MODEL,
+                            #     input=prompt
+                            # ) as generation:
+
+                            # NEW GENERATION WITH PROMPT VERSION LINKED
                             with langfuse.start_as_current_observation(
                                 as_type="generation",
                                 name="gemini-answer-generation",
                                 model=GEMINI_MODEL,
-                                input=prompt
+                                input=compiled_prompt,
+                                prompt=managed_prompt
                             ) as generation:
 
                                 response = client.models.generate_content(
                                     model=GEMINI_MODEL,
-                                    contents=prompt
+
+                                    # OLD:
+                                    # contents=prompt
+
+                                    # NEW:
+                                    contents=compiled_prompt
                                 )
 
                                 answer = response.text or "I'm sorry, I don't have that information."

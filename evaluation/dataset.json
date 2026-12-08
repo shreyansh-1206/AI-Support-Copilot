@@ -1,0 +1,45 @@
+
+[
+  {
+    "question": "How long does standard shipping take?",
+    "reference": "Standard shipping typically takes 3–7 business days after dispatch. This is an estimate, not a guarantee.",
+    "reference_contexts": [
+      "Standard shipping typically takes 3–7 business days after dispatch. Express shipping typically takes 1–3 business days after dispatch. These are estimates, not guarantees."
+    ]
+  },
+  {
+    "question": "How long does order processing take?",
+    "reference": "Orders are typically processed within 1–2 business days after payment confirmation, excluding weekends and public holidays.",
+    "reference_contexts": [
+      "Orders are typically processed within 1–2 business days after payment is confirmed. Processing excludes weekends and public holidays."
+    ]
+  },
+  {
+    "question": "When will my tracking information become available?",
+    "reference": "Tracking details may take up to 24 hours to appear after the order ships and the tracking email is sent.",
+    "reference_contexts": [
+      "When an order ships, we send a confirmation email with a tracking link when tracking is available. Tracking details may take up to 24 hours to appear."
+    ]
+  },
+  {
+    "question": "Can I cancel my order after it has been dispatched?",
+    "reference": "Orders may be cancelled before dispatch. Once dispatched, customers should use the return process after delivery.",
+    "reference_contexts": [
+      "An order may be cancelled before dispatch. Once dispatched, the customer should use the return process after delivery."
+    ]
+  },
+  {
+    "question": "What should I do if my delivered item is damaged?",
+    "reference": "Contact customer support within 7 calendar days after delivery. Include the order number and clear photos of the item and packaging when possible.",
+    "reference_contexts": [
+      "If an order arrives damaged, defective, or different from the item ordered, contact customer support within 7 calendar days after delivery. Include the order number and clear photos of the item and packaging when possible."
+    ]
+  },
+  {
+    "question": "Do I need return authorization before shipping an item back?",
+    "reference": "Yes. Customers must wait for return authorization and instructions before shipping an item back. Unapproved returns may be delayed or refused.",
+    "reference_contexts": [
+      "Wait for return authorization and instructions before shipping an item back. Unapproved returns may be delayed or refused."
+    ]
+  }
+]

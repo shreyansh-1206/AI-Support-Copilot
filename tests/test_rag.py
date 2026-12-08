@@ -1,5 +1,5 @@
 
-from rag import retieve_documents, get_context
+from rag import retrieve_documents, get_context, retrieve_documents
 
 
 class FakeDocument:
@@ -28,7 +28,7 @@ def test_retrieve_documents():
 
     store = FakeVectorStore(docs)
 
-    result = retieve_documents(store, "refund policy")
+    result = retrieve_documents(store, "refund policy")
 
     assert len(result) == 2
     assert store.received_query == "refund policy"
@@ -44,7 +44,7 @@ def test_retrieve_documents_top_k():
 
     store = FakeVectorStore(docs)
 
-    result = retieve_documents(store, "test query", top_k=2)
+    result = retrieve_documents(store, "test query", top_k=2)
 
     assert len(result) == 2
     assert store.received_k == 2
